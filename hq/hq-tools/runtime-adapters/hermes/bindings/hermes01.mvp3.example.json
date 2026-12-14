@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "0.1.0",
+  "instanceId": "mvp3",
+  "description": "Example HQ bindings for materializing forged mvp3 onto hermes01. Copy to hermes01.mvp3.json. No secret values.",
+  "target": {
+    "host": "192.0.2.14",
+    "sshUser": "agent1",
+    "sshKeyPath": null,
+    "remoteHome": "/home/agent1",
+    "notes": "HERMES_HOME is ~/.hermes/profiles/<hermes.profileName>"
+  },
+  "openbao": {
+    "enabled": true,
+    "addr": "https://127.0.0.1:8200",
+    "skipVerify": true,
+    "roleIdFile": "/home/agent1/.openbao/hq-materialize.role_id",
+    "secretIdFile": "/home/agent1/.openbao/hq-materialize.secret_id",
+    "sshSecretPath": "secret/tfy/ssh/ops",
+    "sshSecretField": "private_key",
+    "viaSsh": {
+      "host": "192.0.2.13",
+      "sshUser": "agent1",
+      "sshKeyPath": null,
+      "notes": "Control-plane hop to hq-01. Field SSH to hermes01 uses OpenBao-issued key."
+    }
+  },
+  "connectivityEnactment": {
+    "sshKeyRemotePath": "/home/agent1/.ssh/oaw-access",
+    "sshConfigRemotePath": "/home/agent1/.ssh/config",
+    "peers": [
+      {"alias": "oc03", "host": "192.0.2.5"},
+      {"alias": "oc04", "host": "192.0.2.6"},
+      {"alias": "oc05", "host": "192.0.2.7"},
+      {"alias": "hq-01", "host": "192.0.2.13"},
+      {"alias": "oc-model-01", "host": "192.0.2.12"},
+      {"alias": "hermes01", "host": "192.0.2.14"},
+      {"alias": "hermes02", "host": "192.0.2.15"}
+    ]
+  },
+  "inference": {
+    "baseUrl": "http://192.0.2.12:4000/v1",
+    "modelId": "tfy/commission",
+    "models": [],
+    "compatibility": "openai",
+    "apiKeyEnv": "OPENAI_API_KEY",
+    "apiKeyOptional": true,
+    "notes": "MVP5.16: tfy/commission — LiteLLM owns HA. Hermes ≥64K backends preferred."
+  },
+  "hermes": {
+    "profileName": "mvp3",
+    "setAsDefaultProfile": true,
+    "disableToolsets": [
+      "web",
+      "browser",
+      "code_execution",
+      "vision",
+      "image_gen",
+      "tts",
+      "skills",
+      "todo",
+      "memory",
+      "session_search",
+      "clarify",
+      "delegation",
+      "cronjob",
+      "computer_use",
+      "file",
+      "terminal"
+    ],
+    "clawMigrate": "forbidden",
+    "notes": "Thin conversational smoke: disable all toolsets including file+terminal (OpenClaw toolsDeny:* analogue). Small Qwen invents tool JSON otherwise."
+  },
+  "smoke": {
+    "message": "Read SOUL.md Smoke marker. Reply with only that exact phrase. No greeting. No host or model info. No other words.",
+    "expectSubstring": "TeamFoundry mvp3 forged-context marker"
+  }
+}

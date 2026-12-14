@@ -1,0 +1,2 @@
+litellm:  LiteLLM: Current Version = 1.95.0  
+ollama_models: llama3.2:3b,llama3.2:1b

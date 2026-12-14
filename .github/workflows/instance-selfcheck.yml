@@ -1,0 +1,35 @@
+# Instance JSON sanity. Full Track B/C needs a private OS checkout.
+name: instance-selfcheck
+
+on:
+  push:
+    paths:
+      - "foundry/ops/**"
+      - "forge/ops/**"
+      - "hq/**"
+      - "oaw.instance.yaml"
+      - ".github/workflows/instance-selfcheck.yml"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Parse instance JSON
+        run: |
+          python - << 'PY'
+          import json, pathlib, sys
+          n = 0
+          for p in pathlib.Path('.').rglob('*.json'):
+              if '.git' in p.parts:
+                  continue
+              json.loads(p.read_text(encoding='utf-8'))
+              n += 1
+              print('ok', p)
+          print('parsed', n, 'json files')
+          PY

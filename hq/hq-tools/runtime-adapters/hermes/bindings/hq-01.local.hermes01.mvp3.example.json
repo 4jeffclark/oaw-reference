@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "0.1.0",
+  "instanceId": "mvp3",
+  "description": "hq-01 local exec bindings for hermes01 (omit viaSsh; OpenBao on loopback). Copy to hq-01.local.hermes01.mvp3.json.",
+  "target": {
+    "host": "192.0.2.14",
+    "sshUser": "agent1",
+    "sshKeyPath": null,
+    "remoteHome": "/home/agent1"
+  },
+  "openbao": {
+    "enabled": true,
+    "addr": "https://127.0.0.1:8200",
+    "skipVerify": true,
+    "roleIdFile": "/home/agent1/.openbao/hq-materialize.role_id",
+    "secretIdFile": "/home/agent1/.openbao/hq-materialize.secret_id",
+    "sshSecretPath": "secret/tfy/ssh/ops",
+    "sshSecretField": "private_key"
+  },
+  "connectivityEnactment": {
+    "sshKeyRemotePath": "/home/agent1/.ssh/oaw-access",
+    "sshConfigRemotePath": "/home/agent1/.ssh/config",
+    "peers": [
+      {"alias": "oc03", "host": "192.0.2.5"},
+      {"alias": "oc04", "host": "192.0.2.6"},
+      {"alias": "oc05", "host": "192.0.2.7"},
+      {"alias": "hq-01", "host": "192.0.2.13"},
+      {"alias": "oc-model-01", "host": "192.0.2.12"},
+      {"alias": "hermes01", "host": "192.0.2.14"},
+      {"alias": "hermes02", "host": "192.0.2.15"}
+    ]
+  },
+  "inference": {
+    "baseUrl": "http://192.0.2.12:4000/v1",
+    "modelId": "tfy/commission",
+    "models": [],
+    "compatibility": "openai",
+    "apiKeyEnv": "OPENAI_API_KEY",
+    "apiKeyOptional": true,
+    "notes": "MVP5.16: tfy/commission — LiteLLM owns HA (GPU qwen→Kimi→Grok→CPU llama). Hermes ≥64K backends preferred."
+  },
+  "hermes": {
+    "profileName": "mvp3",
+    "setAsDefaultProfile": true,
+    "clawMigrate": "forbidden"
+  },
+  "smoke": {
+    "message": "Read SOUL.md Smoke marker. Reply with only that exact phrase. No greeting. No host or model info. No other words.",
+    "expectSubstring": "TeamFoundry mvp3 forged-context marker"
+  }
+}

@@ -1,0 +1,8 @@
+---
+description: General Rules for Model Visibility
+alwaysApply: true
+---
+
+# General
+
+- Always state current model ID at the beginning of every response. 

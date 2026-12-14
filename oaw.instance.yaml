@@ -1,0 +1,12 @@
+kind: oaw.instance
+schemaVersion: "0.1.0"
+name: oaw-reference
+description: >
+  Community reference instance of Open Agent Workbench. Operator brand is this
+  file's top-level name field. Tools must not hardcode a display name.
+oaw:
+  repo: https://github.com/4jeffclark/openagentworkbench
+  pin: 3f5820bab8cb36cb5bbe5e2377832844b4950210
+roots:
+  osEnv: OAW_OS_ROOT
+  instanceEnv: OAW_INSTANCE_ROOT

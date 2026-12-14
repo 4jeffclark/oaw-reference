@@ -1,0 +1,4 @@
+# UTC-stamped forge snapshots (from forge/bin/snapshot-forged.py).
+# Stable pointers remain forged-agent.json and commission-suite.json.
+forged-agent-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]T*.json
+commission-suite-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]T*.json

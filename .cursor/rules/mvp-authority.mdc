@@ -1,0 +1,14 @@
+---
+description: Instance tree; OS checkout is authoritative for frameworks
+alwaysApply: true
+---
+
+# Instance vs OS
+
+- This checkout is an **OAW instance**. Frameworks and hq-tools live in the
+  Open Agent Workbench OS clone (`OAW_OS_ROOT`).
+- Operator brand is the `name` field in `oaw.instance.yaml`.
+- Do not commit secrets, live inventory, or Pass 1 evidence.
+- Product definition lives in the OS:
+  `docs/Open-Agent-Workbench-Product-Documentation.md`.
+- Rejected vocabulary: UCAP, ingots, Catalog to Bench to Operations.

@@ -1,0 +1,2 @@
+OpenBao v2.6.0 (03e3a243b6f07d17c60ce0a182adee7cf4c424eb), committed 2026-07-14T16:39:27Z
+openbao_active=active

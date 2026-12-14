@@ -1,0 +1,22 @@
+# oaw-reference
+
+node_modules/
+__pycache__/
+*.pyc
+.env
+.venv/
+.DS_Store
+*.log
+
+# Local operator overlays (never commit live inventory or secrets)
+.env.local
+.env.*.local
+hq/ops/compute/compute-inventory.local.csv
+hq/ops/runtime/
+hq/ops/lineage/
+hq/ops/health-checks/runs/
+**/*.local.json
+**/.oaw/
+
+# Evidence packs stay private
+docs/evidence/mvp5/private/

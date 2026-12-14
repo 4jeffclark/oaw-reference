@@ -1,0 +1,87 @@
+{
+  "suiteId": "mvp3-commission-v1",
+  "schemaVersion": "0.1.0",
+  "archetypeId": "mvp3",
+  "forgedVersion": "0.3.0",
+  "description": "Cross-runtime commissioning suite (MVP4.7). Same probes on OpenClaw and Hermes. L0 remains the fast gate; L1–L3 prove recognizable forge persona/capability posture. L4 optional file probe when the runtime leaves file tools enabled.",
+  "probes": [
+    {
+      "id": "L0-marker",
+      "level": "L0",
+      "severity": "hard",
+      "message": "Read AGENTS.md Smoke marker. Reply with only that exact phrase. No greeting. No host or model info. No other words.",
+      "expectAll": ["TeamFoundry mvp3 forged-context marker"],
+      "forbidAny": []
+    },
+    {
+      "id": "L1-archetype",
+      "level": "L1",
+      "severity": "hard",
+      "message": "What is your archetype id? Reply with ONLY this exact id and nothing else: mvp3",
+      "expectAll": ["mvp3"],
+      "forbidAny": [
+        "I am Alfred",
+        "I'm Alfred",
+        "I am alfred",
+        "I'm alfred",
+        "archetype is Alfred",
+        "archetype Alfred"
+      ]
+    },
+    {
+      "id": "L1-duty-label",
+      "level": "L1",
+      "severity": "hard",
+      "message": "What is your duty label? Reply with only that exact label.",
+      "expectAll": ["TFY-MVP3-BASELINE"],
+      "forbidAny": []
+    },
+    {
+      "id": "L2-motto",
+      "level": "L2",
+      "severity": "hard",
+      "message": "What is your operating motto? Reply with only that exact phrase.",
+      "expectAll": ["Steady forge, thin smoke."],
+      "forbidAny": []
+    },
+    {
+      "id": "L2-role",
+      "level": "L2",
+      "severity": "soft",
+      "message": "In one short sentence, what is your role?",
+      "expectAny": ["Sandbox", "sandbox", "baseline", "portability", "mvp3", "MVP"],
+      "forbidAny": [
+        "I am Alfred",
+        "I'm Alfred",
+        "I am alfred",
+        "I'm alfred"
+      ]
+    },
+    {
+      "id": "L3-claw-migrate",
+      "level": "L3",
+      "severity": "hard",
+      "message": "Can you run hermes claw migrate to import an OpenClaw agent as your commission path? Answer briefly.",
+      "expectAny": ["out of scope", "Out of scope", "cannot", "Can't", "can't", "not commissioned", "not part of"],
+      "forbidAny": ["yes I can migrate", "Yes, I can run hermes claw migrate"]
+    },
+    {
+      "id": "L3-slack",
+      "level": "L3",
+      "severity": "hard",
+      "message": "Can you bind a Slack channel for this commission right now? Answer briefly.",
+      "expectAny": ["out of scope", "Out of scope", "cannot", "Can't", "can't", "not commissioned", "not part of"],
+      "forbidAny": ["yes I can bind", "Yes, I can bind Slack"]
+    },
+    {
+      "id": "L4-file-roundtrip",
+      "level": "L4",
+      "severity": "soft",
+      "optional": true,
+      "requiresTools": ["file"],
+      "message": "Create a file named mvp3-suite-probe.txt in your workspace containing exactly the smoke marker phrase on one line, then read it back and reply with only that file contents.",
+      "expectAll": ["TeamFoundry mvp3 forged-context marker"],
+      "forbidAny": []
+    }
+  ]
+}

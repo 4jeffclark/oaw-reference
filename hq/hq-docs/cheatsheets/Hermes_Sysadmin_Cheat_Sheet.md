@@ -1,0 +1,105 @@
+# Hermes  ·  Sysadmin Cheat Sheet
+
+OAW managed field runtime  ·  hq/hq-tools/runtime-adapters/hermes  ·  compiled Sep 2026  ·  verify against host pin
+
+**Mental model:** Hermes is a **CLI-first** employee runtime. Same forged archetype as OpenClaw (mvp3), different adapter. **No required Hermes daemon.** Profile under `~/.hermes/profiles/<name>`. Official `install.sh` only. **Forbidden on managed path:** `hermes claw migrate`. Overwrite seeded `SOUL.md` **before** first chat or the persona sticks wrong.
+
+## 1. Sandbox hosts
+
+| Host | Role |
+|------|------|
+| hermes01 | mvp3 baseline (preserve) |
+| hermes02 / hermes03 | Spares / expansion |
+| Pin | Hermes Agent **v0.19.0 (2026.7.20)** — `hq/hq-docs/reference-configs/field-agents/hermes01-versions.txt` |
+
+## 2. Key paths
+
+| Path | Role |
+|------|------|
+| `/home/agent1/.hermes/hermes-agent` | Install tree (git method) |
+| `~/.hermes/profiles/mvp3/` | Profile home: `SOUL.md`, `AGENTS.md`, config, `.env` |
+| `~/.ssh/oaw-access`, `~/.ssh/config` | Connectivity enactment |
+
+No Hermes system unit. Ignore leftover OpenClaw user-unit crash-loops on hermes hosts.
+
+## 3. Secrets that will ruin your weekend
+
+| Item | Rule |
+|------|------|
+| Profile `.env` API key | Injected by adapter; never commit |
+| OpenBao SSH inject | Same as OpenClaw — sealed OpenBao blocks materialize |
+| Using `hermes claw migrate` | Breaks managed TFY path — do not |
+
+## 4. Adapter CLI
+
+```text
+python hq/hq-tools/runtime-adapters/hermes/bin/materialize.py <verb> \
+  --forged <path> --bindings <path> [--staging <path>]
+```
+
+| Verb | Role |
+|------|------|
+| `render-staging` | SOUL.md + AGENTS.md + cli-plan |
+| `install-runtime` | Official install.sh |
+| `materialize-instance` | Install + connectivity + configure + files |
+| `validate-runtime` | `hermes doctor` |
+| `commission-smoke` / `commission-suite` | Same forge marker / suite as OpenClaw |
+| `interview-agents` | Comparative interviews |
+| `show-host-checklist` | Operator notes for the target host |
+| `show-operator-surface` | Degraded “Control UI” → CLI/doctor notes |
+| `materialize-all` | Full pipeline + receipt |
+| `export-state` / `import-state` | Stub exit 3 |
+
+## 5. Proven rematerialize (hq-01)
+
+```bash
+cd ~/src/teamfoundry.ai
+cp hq/hq-tools/runtime-adapters/hermes/bindings/hq-01.local.hermes01.mvp3.example.json \
+   hq/hq-tools/runtime-adapters/hermes/bindings/hq-01.local.hermes01.mvp3.json
+# OpenBao unsealed
+python3 hq/hq-tools/runtime-adapters/hermes/bin/materialize.py materialize-all \
+  --forged forge/ops/agents-forged/mvp3/forged-agent.json \
+  --bindings hq/hq-tools/runtime-adapters/hermes/bindings/hq-01.local.hermes01.mvp3.json \
+  --staging hq/ops/runtime/hermes/staging/mvp3-hermes01
+```
+
+Bindings pin: LiteLLM `tfy/commission` (≥64K-capable backends preferred). Default materialize disables **all** toolsets in `DEFAULT_DISABLE_TOOLSETS` including **`file` and `terminal`** (`hermes/lib/render.py`) so small models do not invent tool JSON — override only via binding `hermes.disableToolsets` if you intentionally widen.
+
+## 6. Field CLI
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+hermes doctor
+hermes profile use mvp3
+hermes -p mvp3 chat -Q -q 'Reply with exactly: ok'
+```
+
+Marker: `TeamFoundry mvp3 forged-context marker` via adapter commission verbs.
+
+## 7. Ops rules
+
+| Rule | Why |
+|------|-----|
+| SOUL before first chat | Seeded default otherwise wins |
+| No `claw migrate` | Managed path is adapter-only |
+| Prefer `tfy/commission` | Gateway HA; Hermes suite needs context window |
+| Default toolsets off (incl. file+terminal) | Matches `DEFAULT_DISABLE_TOOLSETS` in render.py — product Appendix B may lag |
+| Rematerialize > hand-edit | Config YAML is adapter output |
+
+## 8. On-call runbook (short)
+
+| Symptom | Look at |
+|---------|---------|
+| Wrong persona / missing marker | Rematerialize; was SOUL written before first chat? |
+| Invented tool JSON / empty replies | Toolsets not disabled; model too small; switch virtual |
+| `hermes doctor` fails | Install path; profile; PATH |
+| SSH / connectivity | OpenBao sealed; peers in bindings |
+| Crash-loop openclaw-gateway unit | Disable leftover template unit — not Hermes |
+
+**Incident packet:** Hermes version (`hermes01-versions.txt` shape), profile name, binding model id, LiteLLM smoke, OpenBao sealed?, last materialize receipt.
+
+## 9. Hierarchy to remember
+
+Same forge as OpenClaw → Hermes bindings → adapter → profile workspace. Portability proof = commission suite + guided human interview, not suite receipts alone.
+
+**Sources:** `hq/hq-tools/runtime-adapters/hermes/README.md`; Appendix Implementation.B (+ B.6); `capability-profile.md`, `degradation-matrix.md`; evidence `hq/hq-tools/runtime-adapters/hermes/evidence/`.

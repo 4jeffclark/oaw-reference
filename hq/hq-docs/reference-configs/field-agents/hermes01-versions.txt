@@ -1,0 +1,5 @@
+Hermes Agent v0.19.0 (2026.7.20) · upstream 951d6067 · local 53bdcacf (+1 carried commit)
+Install directory: /home/agent1/.hermes/hermes-agent
+Install method: git
+Python: 3.11.15
+OpenAI SDK: 2.24.0

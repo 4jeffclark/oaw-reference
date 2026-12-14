@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "0.1.0",
+  "instanceId": "mvp3",
+  "description": "Example HQ bindings for materializing forged mvp3 onto oc04. Copy to oc04.mvp3.json and edit. No secret values. OpenBao injects field SSH key via hq-01 AppRole; connectivityEnactment lists peers for tfy_employee_sysadmin.",
+  "target": {
+    "host": "192.0.2.6",
+    "sshUser": "agent1",
+    "sshKeyPath": null,
+    "remoteWorkspace": "/home/agent1/.openclaw/workspace",
+    "openclawConfigHint": "/home/agent1/.openclaw/openclaw.json"
+  },
+  "openbao": {
+    "enabled": true,
+    "addr": "https://127.0.0.1:8200",
+    "skipVerify": true,
+    "roleIdFile": "/home/agent1/.openbao/hq-materialize.role_id",
+    "secretIdFile": "/home/agent1/.openbao/hq-materialize.secret_id",
+    "sshSecretPath": "secret/tfy/ssh/ops",
+    "sshSecretField": "private_key",
+    "viaSsh": {
+      "host": "192.0.2.13",
+      "sshUser": "agent1",
+      "sshKeyPath": null,
+      "notes": "Control-plane hop to hq-01 (uses SSH config IdentityFile e.g. oaw-access). Field SSH to oc04 uses OpenBao-issued key."
+    }
+  },
+  "connectivityEnactment": {
+    "sshKeyRemotePath": "/home/agent1/.ssh/oaw-access",
+    "sshConfigRemotePath": "/home/agent1/.ssh/config",
+    "peers": [
+      {"alias": "oc03", "host": "192.0.2.5"},
+      {"alias": "oc04", "host": "192.0.2.6"},
+      {"alias": "oc05", "host": "192.0.2.7"},
+      {"alias": "hq-01", "host": "192.0.2.13"},
+      {"alias": "oc-model-01", "host": "192.0.2.12"}
+    ]
+  },
+  "inference": {
+    "baseUrl": "http://192.0.2.12:4000/v1",
+    "modelId": "tfy/commission",
+    "models": [],
+    "compatibility": "openai",
+    "apiKeyEnv": "INFERENCE_API_KEY",
+    "apiKeyOptional": true,
+    "notes": "Primary is tfy/commission (LiteLLM gateway HA: GPU qwen→Kimi→Grok→CPU llama). Empty models[] — failover is gateway-owned (MVP5.16). Commercial keys stay on oc-model-01."
+  },
+  "openclaw": {
+    "agentName": "main",
+    "skipBootstrap": true,
+    "skipSkillsOnOnboard": true,
+    "heartbeatEvery": "0m",
+    "toolsProfile": "minimal",
+    "toolsDeny": ["*"],
+    "skills": [],
+    "gatewayBind": "loopback",
+    "controlUiAllowedOrigins": ["https://192.0.2.6"]
+  },
+  "hostProvision": {
+    "caddyTlsTerminator": true,
+    "publicHttpsOrigin": "https://192.0.2.6",
+    "autoApproveDevices": true,
+    "deviceApproveWaitSeconds": 0,
+    "notes": "Caddy TLS + auto device approve are adapter defaults (forge-independent). Open Control UI then approve-devices --wait if no pending yet."
+  },
+  "smoke": {
+    "message": "Read AGENTS.md Smoke marker. Reply with only that exact phrase. No greeting. No host or model info. No other words.",
+    "expectSubstring": "TeamFoundry mvp3 forged-context marker"
+  }
+}

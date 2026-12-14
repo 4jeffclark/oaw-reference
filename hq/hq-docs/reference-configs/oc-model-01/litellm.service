@@ -1,0 +1,21 @@
+# /etc/systemd/system/litellm.service
+[Unit]
+Description=LiteLLM OpenAI-compatible proxy (Ollama backends)
+After=network-online.target ollama.service
+Wants=network-online.target
+Requires=ollama.service
+
+[Service]
+Type=simple
+User=agent1
+Group=agent1
+WorkingDirectory=/home/agent1
+ExecStart=/home/agent1/litellm-venv/bin/litellm --config /home/agent1/litellm_config.yaml --host 0.0.0.0 --port 4000
+Restart=on-failure
+RestartSec=3
+Environment=HOME=/home/agent1
+Environment=CHATGPT_TOKEN_DIR=/home/agent1/.config/litellm/chatgpt
+EnvironmentFile=-/home/agent1/litellm.env
+
+[Install]
+WantedBy=multi-user.target

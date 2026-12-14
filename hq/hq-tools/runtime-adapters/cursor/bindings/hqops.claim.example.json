@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0.1.0",
+  "kind": "cursor_issued_seat_bindings",
+  "instanceId": "mvp5-hqops-example",
+  "target": {
+    "notes": "Issued seat — no SSH host. Claim target is a vanilla Cursor project."
+  },
+  "inference": {
+    "modelId": "tfy/commission",
+    "notes": "Overridden by deployment request at issue when present."
+  },
+  "secretRefs": [
+    {
+      "name": "litellm_api_key",
+      "path": "secret/data/mvp5/hqops/litellm",
+      "injectAt": "claim_time"
+    }
+  ],
+  "secretRequirements": [],
+  "notes": "Example bindings for mvp5-hqops issue/claim. Secret values never stored here."
+}
