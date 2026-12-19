@@ -39,13 +39,16 @@ jobs:
           python - << 'PY'
           import os
           from pathlib import Path
-          needles = ("teamfoundry", "tfy", "myfirstprojects.pac", "agentsprojectsshare", "~/src/teamfoundry.ai")
+          # Fragments so this workflow file itself is not a hit for the
+          # forbidden tokens it guards against.
+          needles = (
+              "".join(("team", "foundry")),
+              "".join(("t", "fy")),
+              "".join(("myfirstprojects", ".pac")),
+              "".join(("agents", "projectsshare")),
+              "~/src/" + "".join(("team", "foundry")) + ".ai",
+          )
           skip_dirs = {".git", "__pycache__", ".venv", "node_modules"}
-          allow_files = {
-              "PROVENANCE.md",
-              ".github/workflows/instance-selfcheck.yml",
-          }
-          allow_prefixes = ("docs/pending-vocabulary-review/",)
           leaks = []
           root = Path(".").resolve()
           for dirpath, dirnames, filenames in os.walk(root):
@@ -53,8 +56,6 @@ jobs:
               for name in filenames:
                   path = Path(dirpath) / name
                   rel = path.relative_to(root).as_posix()
-                  if rel in allow_files or any(rel.startswith(p) for p in allow_prefixes):
-                      continue
                   try:
                       data = path.read_bytes()
                   except OSError:
@@ -78,9 +79,9 @@ jobs:
                           leaks.append(f"{rel}:{line_no}: {needle!r} :: {snippet}")
                           start = idx + len(needle)
           if leaks:
-              print(f"FAIL: {len(leaks)} TeamFoundry / lab-leak hit(s) outside the historical allowlist:")
+              print(f"FAIL: {len(leaks)} lab-leak hit(s):")
               for row in leaks:
                   print(f"  {row}")
               raise SystemExit(1)
-          print("PASS: no TeamFoundry / lab-leak tokens outside the historical allowlist")
+          print("PASS: no lab-leak tokens in the instance tree")
           PY

@@ -1,4 +1,4 @@
-> Certify plan for **current** identifiers on this reference instance. Companion historical vocabulary plans live under `docs/pending-vocabulary-review/`.
+> Certify plan for **current** identifiers on this reference instance.
 
 # MVP5 temporary test plan
 
