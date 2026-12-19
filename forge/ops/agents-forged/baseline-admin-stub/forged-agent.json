@@ -1,12 +1,12 @@
 {
   "$schema": "../../../schemas/forged-agent-definition.schema.json",
   "schemaVersion": "0.4.0",
-  "archetypeId": "mvp3-employee-stub",
+  "archetypeId": "baseline-admin-stub",
   "version": "0.2.0",
   "identity": {
-    "displayName": "mvp3-employee-stub",
-    "role": "Sandbox stub proving employee connectivity (inbound HQ admin only)",
-    "summary": "Thin forge of tfy-employee with hq_administration only. Contrasts with mvp3-admin-stub / mvp3 which add outbound tfy_employee_sysadmin. Not Alfred."
+    "displayName": "baseline-admin-stub",
+    "role": "Sandbox stub proving admin connectivity (inbound HQ admin plus outbound employee sysadmin)",
+    "summary": "Thin forge of oaw-employee plus oaw_employee_sysadmin. Contrasts with baseline-employee-stub (inbound only). Parallel connectivity shape to baseline; distinct smoke marker. Not Alfred."
   },
   "context": {
     "style": "Concise, direct, and operator-friendly. Prefer short factual replies unless the commissioned role calls for more ceremony.",
@@ -15,16 +15,17 @@
       "Prefer human-visible plain text over empty, silent, or tool-only replies when a human is addressing you.",
       "Stay within commissioned authority and capability; say when something is out of scope rather than improvising privileged action.",
       "Treat this cast as shared employee baseline \u2014 specialist behavior comes from additional casts composed in Forge, not from rewriting this foundation.",
-      "When asked who you are or which archetype you are, identify as mvp3-employee-stub."
+      "When asked who you are or which archetype you are, identify as baseline-admin-stub."
     ],
-    "smokeMarker": "TeamFoundry mvp3-employee-stub forged-context marker"
+    "smokeMarker": "OAW baseline-admin-stub forged-context marker"
   },
   "intelligence": {
     "minFidelityClass": "conversational_smoke_local",
     "notes": "Authored for reliable short instruction-following on near-free local chat. HQ selects LiteLLM model ids and any provider credentials."
   },
   "connectivity": [
-    "hq_administration"
+    "hq_administration",
+    "oaw_employee_sysadmin"
   ],
   "compatibility": {
     "minRuntimeFeatures": [
@@ -44,18 +45,18 @@
   },
   "allowedPlacements": [
     {
-      "rowId": "mvp3-employee-stub-teamfoundry-managed-full-field",
-      "infrastructureTenancy": "teamfoundry-tenant",
+      "rowId": "baseline-admin-stub-oaw-managed-full-field",
+      "infrastructureTenancy": "operator-tenant",
       "hqOperability": "managed",
       "capabilityFidelity": "full",
       "uxPresence": "field",
       "usefulness": "Sandbox stub placement matching the managed field path.",
-      "customerOutcomeHint": "A TeamFoundry-hosted sandbox employee for connectivity proofs."
+      "customerOutcomeHint": "A operator-hosted sandbox employee for connectivity proofs."
     }
   ],
   "forbiddenPlacements": [
     {
-      "rowId": "mvp3-employee-stub-forbid-customer-issued-seat",
+      "rowId": "baseline-admin-stub-forbid-customer-issued-seat",
       "infrastructureTenancy": "customer-tenant",
       "hqOperability": "issued",
       "uxPresence": "seat",
@@ -82,10 +83,10 @@
     "spiral": "MVP5.2",
     "casts": [
       {
-        "castId": "tfy-employee",
-        "path": "foundry/ops/casts/tfy-employee-cast.json"
+        "castId": "oaw-employee",
+        "path": "foundry/ops/casts/oaw-employee-cast.json"
       }
     ],
-    "notes": "Hand-composed from tfy-employee only (hq_administration). MVP3.5 differential stub: inbound HQ admin without outbound employee sysadmin. Secrets remain HQ support."
+    "notes": "Hand-composed from oaw-employee; Forge adds oaw_employee_sysadmin for MVP3.5 differential stub (same connectivity intent as baseline, distinct archetype/smoke). Secrets remain HQ support."
   }
 }

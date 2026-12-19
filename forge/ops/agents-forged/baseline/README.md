@@ -1,4 +1,4 @@
-# mvp3
+# baseline
 
 Baseline forged archetype + commissioning suite.
 
@@ -6,5 +6,5 @@ Baseline forged archetype + commissioning suite.
 
 | Artifact | Role |
 |----------|------|
-| `forged-agent.json` | Stable forged definition + allowed/forbidden placements (`mvp3-teamfoundry-managed-full-field`) |
+| `forged-agent.json` | Stable forged definition + allowed/forbidden placements (`oaw-managed-full-field`) |
 | `commission-suite.json` | Cross-runtime L0–L3 (+ optional L4) probes |

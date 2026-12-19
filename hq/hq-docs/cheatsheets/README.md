@@ -11,9 +11,9 @@ Operator quick-reference for live MVP stack systems. Dense, secret-free, verify 
 | Sheet | System | Role |
 |-------|--------|------|
 | [`LiteLLM_Sysadmin_Cheat_Sheet.docx`](./LiteLLM_Sysadmin_Cheat_Sheet.docx) | LiteLLM (upstream) | General proxy/gateway ops (vendor-shaped) |
-| [`TFY_LiteLLM_Sandbox_Cheat_Sheet.md`](./TFY_LiteLLM_Sandbox_Cheat_Sheet.md) | LiteLLM @ oc-model-01 | OAW sandbox overlay (`tfy/commission`, sync, smoke) |
-| [`Ollama_Sysadmin_Cheat_Sheet.md`](./Ollama_Sysadmin_Cheat_Sheet.md) | Ollama | CPU on oc-model-01 + GPU peer backends |
-| [`OpenBao_Sysadmin_Cheat_Sheet.md`](./OpenBao_Sysadmin_Cheat_Sheet.md) | OpenBao | Secrets issuance on hq-01 |
+| [`OAW_LiteLLM_Sandbox_Cheat_Sheet.md`](./OAW_LiteLLM_Sandbox_Cheat_Sheet.md) | LiteLLM @ gateway-host | OAW sandbox overlay (`oaw/commission`, sync, smoke) |
+| [`Ollama_Sysadmin_Cheat_Sheet.md`](./Ollama_Sysadmin_Cheat_Sheet.md) | Ollama | CPU on gateway-host + GPU peer backends |
+| [`OpenBao_Sysadmin_Cheat_Sheet.md`](./OpenBao_Sysadmin_Cheat_Sheet.md) | OpenBao | Secrets issuance on hq-host |
 | [`OpenClaw_Sysadmin_Cheat_Sheet.md`](./OpenClaw_Sysadmin_Cheat_Sheet.md) | OpenClaw | Managed field runtime + adapter |
 | [`Hermes_Sysadmin_Cheat_Sheet.md`](./Hermes_Sysadmin_Cheat_Sheet.md) | Hermes | Managed field runtime + adapter |
 | [`Cursor_Issued_Seat_Cheat_Sheet.md`](./Cursor_Issued_Seat_Cheat_Sheet.md) | Cursor | Issued-seat kit issue / claim |
@@ -24,7 +24,7 @@ Operator quick-reference for live MVP stack systems. Dense, secret-free, verify 
 
 **In (operable MVP):** OpenBao · LiteLLM · Ollama · OpenClaw · Hermes · Cursor issued seats · HQ inventory/placement/deploy · Foundry/Forge authoring.
 
-**Out / deferred:** Proxmox create-destroy (R2.6) · PABS (Portable Agent Behaviors Stack) (MVP6) · Keycloak/OpenFGA/SPIFFE · Temporal/Langfuse as live ops · POC Alfred/oc01 · archived POC tree.
+**Out / deferred:** Proxmox create-destroy (R2.6) · PABS (Portable Agent Behaviors Stack) (MVP6) · Keycloak/OpenFGA/SPIFFE · Temporal/Langfuse as live ops · POC Alfred/alfred-host · archived POC tree.
 
 ## Shared conventions
 
@@ -33,7 +33,7 @@ Operator quick-reference for live MVP stack systems. Dense, secret-free, verify 
 | Field / ops user | `agent1` |
 | SSH identity | `~/.ssh/oaw-access` (`oaw-access@example.invalid`) |
 | Inventory | `hq/ops/compute/compute-inventory.csv` |
-| Inference pin (field baselines) | LiteLLM `tfy/commission` via binding `inference` |
+| Inference pin (field baselines) | LiteLLM `oaw/commission` via binding `inference` |
 | Compute lifecycle | Human operator only — agents do not create/destroy/rollback VMs |
 | Authoritative IPs / slots | `hq/ops/compute/compute-inventory.csv` only — not duplicated in sheets |
 | GPU Ollama peer | `192.0.2.133:11434` in LiteLLM catalog — **not** an inventory LXC row |

@@ -1,6 +1,6 @@
-# hq-01 — OpenBao secrets host (host footprint)
+# hq-host — OpenBao secrets host (host footprint)
 
-**Host:** `hq-01` (see `hq/ops/compute/compute-inventory.csv`)  
+**Host:** `hq-host` (see `hq/ops/compute/compute-inventory.csv`)  
 **Role:** OpenBao (loopback HTTPS), AppRole cabinet, LiteLLM key sync origin  
 **Captured:** 2026-09-07
 

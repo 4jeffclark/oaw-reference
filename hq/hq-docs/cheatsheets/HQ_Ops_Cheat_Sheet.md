@@ -2,7 +2,7 @@
 
 Inventory · placement · deploy · SSH  ·  compiled Sep 2026  ·  agents must not create/destroy compute
 
-**Mental model:** HQ ops is the **orchestration layer** on a workstation or hq-01 checkout. It assumes **preprovisioned** LXC rows, mediates placement, invokes runtime adapters or issued-seat kits, and writes lineage. Hypervisor create/destroy is **Release R2.6** — not freestyle. Secrets stay in OpenBao; inventory and lineage stay secret-free.
+**Mental model:** HQ ops is the **orchestration layer** on a workstation or hq-host checkout. It assumes **preprovisioned** LXC rows, mediates placement, invokes runtime adapters or issued-seat kits, and writes lineage. Hypervisor create/destroy is **Release R2.6** — not freestyle. Secrets stay in OpenBao; inventory and lineage stay secret-free.
 
 ## 1. Trees that matter
 
@@ -14,7 +14,7 @@ Inventory · placement · deploy · SSH  ·  compiled Sep 2026  ·  agents must 
 | `hq/ops/lineage/` | Deploy / issue lineage receipts (gitignored) |
 | `hq/hq-tools/secrets/` | OpenBao helpers + LiteLLM mirrors |
 | `hq/ops/health-checks/` | Interview / model-matrix **reports** |
-| `hq/hq-tools/deployment-providers/` | `teamfoundry-infra`, `git-kit-issued` |
+| `hq/hq-tools/deployment-providers/` | `managed-infra`, `git-kit-issued` |
 | `hq/hq-tools/runtime-adapters/` | openclaw, hermes, cursor |
 | `hq/hq-docs/reference-configs/` | Host **footprints** only (units/install) |
 
@@ -36,15 +36,15 @@ Host <alias>
     StrictHostKeyChecking accept-new
 ```
 
-Private keys: OpenBao `secret/tfy/ssh/ops` — never git. See `hq/hq-docs/reference-configs/SHARED-SSH-NETWORK.md`.
+Private keys: OpenBao `secret/oaw/ssh/ops` — never git. See `hq/hq-docs/reference-configs/SHARED-SSH-NETWORK.md`.
 
 ## 3. Compute inventory
 
 ```bash
-python hq/hq-tools/deployment-providers/teamfoundry-infra/bin/inventory-host.py list
-python hq/hq-tools/deployment-providers/teamfoundry-infra/bin/inventory-host.py assume ...
-python hq/hq-tools/deployment-providers/teamfoundry-infra/bin/inventory-host.py set-status ...
-python hq/hq-tools/deployment-providers/teamfoundry-infra/bin/inventory-host.py set-slot ...
+python hq/hq-tools/deployment-providers/managed-infra/bin/inventory-host.py list
+python hq/hq-tools/deployment-providers/managed-infra/bin/inventory-host.py assume ...
+python hq/hq-tools/deployment-providers/managed-infra/bin/inventory-host.py set-status ...
+python hq/hq-tools/deployment-providers/managed-infra/bin/inventory-host.py set-slot ...
 ```
 
 Humans **add/retire** inventory rows for preprovisioned LXC. Automation may maintain status/slots only.
@@ -55,19 +55,19 @@ Humans **add/retire** inventory rows for preprovisioned LXC. Automation may main
 
 ```bash
 python hq/hq-tools/control-plane/placement/bin/mediate.py \
-  --forged forge/ops/agents-forged/mvp3/forged-agent.json \
+  --forged forge/ops/agents-forged/baseline/forged-agent.json \
   --row <allowed-or-forbidden-rowId> \
   --adapter hq/hq-tools/runtime-adapters/openclaw/adapter.yaml \
-  --provider hq/hq-tools/deployment-providers/teamfoundry-infra/provider.json
+  --provider hq/hq-tools/deployment-providers/managed-infra/provider.json
 
 python hq/hq-tools/control-plane/placement/bin/check-allowed-placements.py \
-  --forged forge/ops/agents-forged/mvp5-hqops/forged-agent.json
+  --forged forge/ops/agents-forged/hqops/forged-agent.json
 python hq/hq-tools/control-plane/placement/examples/selfcheck.py
 ```
 
 Required mediate args: `--forged --row --adapter --provider` (optional `--out`). Axes: infrastructure-tenancy · hq-operability · capability-fidelity · ux-presence. **Runtime is not an axis.** Exit `2` = incompatible.
 
-Examples: `hq/hq-tools/control-plane/placement/examples/deployment-request.mvp3-field-*.json`, `deployment-request.mvp5-hqops-cursor.json`.
+Examples: `hq/hq-tools/control-plane/placement/examples/deployment-request.baseline-field-*.json`, `deployment-request.hqops-cursor.json`.
 
 ## 5. Deploy
 
@@ -75,15 +75,15 @@ Examples: `hq/hq-tools/control-plane/placement/examples/deployment-request.mvp3-
 
 ```bash
 python hq/hq-tools/control-plane/deploy/bin/deploy-managed-field.py \
-  --request hq/hq-tools/control-plane/placement/examples/deployment-request.mvp3-field-openclaw.json \
-  --bindings hq/hq-tools/runtime-adapters/openclaw/bindings/hq-01.local.oc05.mvp3.example.json \
-  --hostname oc05 \
+  --request hq/hq-tools/control-plane/placement/examples/deployment-request.baseline-field-openclaw.json \
+  --bindings hq/hq-tools/runtime-adapters/openclaw/bindings/hq-host.local.agent-host-01.baseline.example.json \
+  --hostname agent-host-01 \
   --dry-run
 
 python hq/hq-tools/control-plane/deploy/bin/deploy-managed-field.py \
-  --request hq/hq-tools/control-plane/placement/examples/deployment-request.mvp3-field-hermes.json \
-  --bindings hq/hq-tools/runtime-adapters/hermes/bindings/hq-01.local.hermes01.mvp3.example.json \
-  --hostname hermes01 \
+  --request hq/hq-tools/control-plane/placement/examples/deployment-request.baseline-field-hermes.json \
+  --bindings hq/hq-tools/runtime-adapters/hermes/bindings/hq-host.local.runtime-01.baseline.example.json \
+  --hostname runtime-01 \
   --dry-run
 ```
 
@@ -91,7 +91,7 @@ python hq/hq-tools/control-plane/deploy/bin/deploy-managed-field.py \
 
 ```bash
 python hq/hq-tools/control-plane/deploy/bin/issue-cursor-seat.py \
-  --request hq/hq-tools/control-plane/placement/examples/deployment-request.mvp5-hqops-cursor.json \
+  --request hq/hq-tools/control-plane/placement/examples/deployment-request.hqops-cursor.json \
   --bindings hq/hq-tools/runtime-adapters/cursor/bindings/hqops.claim.example.json \
   --local-git-commit
 # GitHub publish: --publish-github --repo-url <url> [--execute-github]
@@ -99,7 +99,7 @@ python hq/hq-tools/control-plane/deploy/bin/issue-cursor-seat.py \
 
 Lineage: `hq/ops/lineage/` (gitignored). Selfchecks: `hq/hq-tools/control-plane/deploy/examples/selfcheck.py`, `selfcheck-track-c.py`.
 
-Prerequisite for managed materialize: OpenBao **unsealed** on hq-01.
+Prerequisite for managed materialize: OpenBao **unsealed** on hq-host.
 
 ## 6. Health / interviews
 

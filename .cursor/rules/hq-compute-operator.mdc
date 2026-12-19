@@ -5,7 +5,7 @@ alwaysApply: true
 
 # HQ compute management
 
-- **Compute management** (provision, destroy, snapshot, rollback to TFY template) is an **HQ task**, currently performed by the human operator.
+- **Compute management** (provision, destroy, snapshot, rollback to OAW template) is an **HQ task**, currently performed by the human operator.
 - Do **not** create, destroy, or rollback VMs/containers yourself.
-- For greenfield rematerialize proofs: wait until the operator confirms the host is restored to the standard TFY template, then run OpenClaw/HQ adapter materialize and verification only.
+- For greenfield rematerialize proofs: wait until the operator confirms the host is restored to the standard OAW template, then run OpenClaw/HQ adapter materialize and verification only.
 - Soft wipes of app state (`~/.openclaw`) are not a substitute for template rollback when the operator has chosen a full VM restore.

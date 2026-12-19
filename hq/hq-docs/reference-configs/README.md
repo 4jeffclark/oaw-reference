@@ -18,9 +18,9 @@ Refresh units and install notes when live host shape drifts. Do not snapshot ada
 
 | Folder | Host | What |
 |--------|------|------|
-| [`oc-model-01/`](./oc-model-01/) | inference gateway | LiteLLM/Ollama systemd, install pin, ChatGPT layout |
-| [`hq-01/`](./hq-01/) | control plane | OpenBao systemd + layout/KV index |
-| [`field-agents/`](./field-agents/) | oc05 / hermes01 | Gateway unit + runtime version captures only |
+| [`gateway-host/`](./gateway-host/) | inference gateway | LiteLLM/Ollama systemd, install pin, ChatGPT layout |
+| [`hq-host/`](./hq-host/) | control plane | OpenBao systemd + layout/KV index |
+| [`field-agents/`](./field-agents/) | agent-host-01 / runtime-01 | Gateway unit + runtime version captures only |
 | [`SHARED-SSH-NETWORK.md`](./SHARED-SSH-NETWORK.md) | shared | SSH key conventions (not IP inventory) |
 
 ## Authoritative elsewhere
@@ -40,7 +40,7 @@ Refresh units and install notes when live host shape drifts. Do not snapshot ada
 ## Capture stamp
 
 - Captured / refreshed: **2026-09-07** (MVP5.16 HA); deconflicted **2026-09-07** (factory/HQ twins removed).
-- LiteLLM on oc-model-01: **1.95.0** (patched ChatGPT streaming — see `oc-model-01/LITELLM-INSTALL.md`)
-- OpenBao on hq-01: **v2.6.0**
+- LiteLLM on gateway-host: **1.95.0** (patched ChatGPT streaming — see `gateway-host/LITELLM-INSTALL.md`)
+- OpenBao on hq-host: **v2.6.0**
 - OpenClaw gateway unit pin: **2026.7.1-2** (see `field-agents/openclaw-gateway.service`)
-- Hermes capture: see `field-agents/hermes01-versions.txt`
+- Hermes capture: see `field-agents/runtime-01-versions.txt`

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "0.1.0",
-  "instanceId": "mvp3",
-  "description": "Example HQ bindings for materializing forged mvp3 onto oc05 (greenfield connectivity proof host). Copy to oc05.mvp3.json. No secret values.",
+  "instanceId": "baseline-admin-stub",
+  "description": "HQ bindings for baseline-admin-stub on agent-host-02 (hq_administration + oaw_employee_sysadmin). Copy to agent-host-02.baseline-admin-stub.json. No secret values. For hq-host local exec, use hq-host.local.*.example.json (no viaSsh).",
   "target": {
-    "host": "192.0.2.7",
+    "host": "192.0.2.6",
     "sshUser": "agent1",
     "sshKeyPath": null,
     "remoteWorkspace": "/home/agent1/.openclaw/workspace",
@@ -15,34 +15,34 @@
     "skipVerify": true,
     "roleIdFile": "/home/agent1/.openbao/hq-materialize.role_id",
     "secretIdFile": "/home/agent1/.openbao/hq-materialize.secret_id",
-    "sshSecretPath": "secret/tfy/ssh/ops",
+    "sshSecretPath": "secret/oaw/ssh/ops",
     "sshSecretField": "private_key",
     "viaSsh": {
       "host": "192.0.2.13",
       "sshUser": "agent1",
       "sshKeyPath": null,
-      "notes": "Control-plane hop to hq-01. Field SSH to oc05 uses OpenBao-issued key."
+      "notes": "Workstation hop to hq-host. Omit this block when running materialize on hq-host itself."
     }
   },
   "connectivityEnactment": {
     "sshKeyRemotePath": "/home/agent1/.ssh/oaw-access",
     "sshConfigRemotePath": "/home/agent1/.ssh/config",
     "peers": [
-      {"alias": "oc03", "host": "192.0.2.5"},
-      {"alias": "oc04", "host": "192.0.2.6"},
-      {"alias": "oc05", "host": "192.0.2.7"},
-      {"alias": "hq-01", "host": "192.0.2.13"},
-      {"alias": "oc-model-01", "host": "192.0.2.12"}
+      {"alias": "agent-host-03", "host": "192.0.2.5"},
+      {"alias": "agent-host-02", "host": "192.0.2.6"},
+      {"alias": "agent-host-01", "host": "192.0.2.7"},
+      {"alias": "hq-host", "host": "192.0.2.13"},
+      {"alias": "gateway-host", "host": "192.0.2.12"}
     ]
   },
   "inference": {
     "baseUrl": "http://192.0.2.12:4000/v1",
-    "modelId": "tfy/commission",
+    "modelId": "oaw/commission",
     "models": [],
     "compatibility": "openai",
     "apiKeyEnv": "INFERENCE_API_KEY",
     "apiKeyOptional": true,
-    "notes": "MVP5.16: tfy/commission — LiteLLM owns HA (GPU qwen→Kimi→Grok→CPU llama). No client fallbacks."
+    "notes": "Primary is oaw/commission (LiteLLM gateway HA). Commercial provider keys stay on gateway-host."
   },
   "openclaw": {
     "agentName": "main",
@@ -53,17 +53,16 @@
     "toolsDeny": ["*"],
     "skills": [],
     "gatewayBind": "loopback",
-    "controlUiAllowedOrigins": ["https://192.0.2.7"]
+    "controlUiAllowedOrigins": ["https://192.0.2.6"]
   },
   "hostProvision": {
     "caddyTlsTerminator": true,
-    "publicHttpsOrigin": "https://192.0.2.7",
+    "publicHttpsOrigin": "https://192.0.2.6",
     "autoApproveDevices": true,
-    "deviceApproveWaitSeconds": 0,
-    "notes": "Caddy TLS + auto device approve are adapter defaults (forge-independent)."
+    "deviceApproveWaitSeconds": 0
   },
   "smoke": {
     "message": "Read AGENTS.md Smoke marker. Reply with only that exact phrase. No greeting. No host or model info. No other words.",
-    "expectSubstring": "TeamFoundry mvp3 forged-context marker"
+    "expectSubstring": "OAW baseline-admin-stub forged-context marker"
   }
 }

@@ -1,4 +1,5 @@
-# Instance JSON sanity. Full Track B/C needs a private OS checkout.
+# Instance JSON sanity + leakage guard.
+# Full Track A/B/C needs an OS checkout at the pin in oaw.instance.yaml.
 name: instance-selfcheck
 
 on:
@@ -32,4 +33,54 @@ jobs:
               n += 1
               print('ok', p)
           print('parsed', n, 'json files')
+          PY
+      - name: Generalization leakage guard
+        run: |
+          python - << 'PY'
+          import os
+          from pathlib import Path
+          needles = ("teamfoundry", "tfy", "myfirstprojects.pac", "agentsprojectsshare", "~/src/teamfoundry.ai")
+          skip_dirs = {".git", "__pycache__", ".venv", "node_modules"}
+          allow_files = {
+              "PROVENANCE.md",
+              ".github/workflows/instance-selfcheck.yml",
+          }
+          allow_prefixes = ("docs/pending-vocabulary-review/",)
+          leaks = []
+          root = Path(".").resolve()
+          for dirpath, dirnames, filenames in os.walk(root):
+              dirnames[:] = [d for d in dirnames if d not in skip_dirs]
+              for name in filenames:
+                  path = Path(dirpath) / name
+                  rel = path.relative_to(root).as_posix()
+                  if rel in allow_files or any(rel.startswith(p) for p in allow_prefixes):
+                      continue
+                  try:
+                      data = path.read_bytes()
+                  except OSError:
+                      continue
+                  if b"\0" in data[:8192]:
+                      continue
+                  try:
+                      text = data.decode("utf-8")
+                  except UnicodeDecodeError:
+                      continue
+                  lowered = text.lower()
+                  lines = text.splitlines()
+                  for needle in needles:
+                      start = 0
+                      while True:
+                          idx = lowered.find(needle, start)
+                          if idx < 0:
+                              break
+                          line_no = lowered.count("\n", 0, idx) + 1
+                          snippet = lines[line_no - 1].strip()[:160] if 0 < line_no <= len(lines) else ""
+                          leaks.append(f"{rel}:{line_no}: {needle!r} :: {snippet}")
+                          start = idx + len(needle)
+          if leaks:
+              print(f"FAIL: {len(leaks)} TeamFoundry / lab-leak hit(s) outside the historical allowlist:")
+              for row in leaks:
+                  print(f"  {row}")
+              raise SystemExit(1)
+          print("PASS: no TeamFoundry / lab-leak tokens outside the historical allowlist")
           PY

@@ -1,25 +1,25 @@
 # Supporting-infra health check
 
-Read-only probe of **OAW sandbox supporting infrastructure**. It does **not** test field agent runtimes (no OpenClaw, Hermes, oc0x, or hermes0x).
+Read-only probe of **OAW sandbox supporting infrastructure**. It does **not** test field agent runtimes (no OpenClaw, Hermes, agent-host-*, or runtime-*).
 
-Run on **hq-01** as **agent1**. The checker never restarts units, never writes on remote hosts, never pulls models, and never prints secret values.
+Run on **hq-host** as **agent1**. The checker never restarts units, never writes on remote hosts, never pulls models, and never prints secret values.
 
-## Install / run (hq-01)
+## Install / run (hq-host)
 
 ```bash
-# as agent1 on hq-01
-cd ~/src/teamfoundry.ai
+# as agent1 on hq-host
+cd $OAW_INSTANCE_ROOT
 git pull
-bash hq/ops/health-checks/infra/tfy-health.sh
+bash hq/ops/health-checks/infra/oaw-health.sh
 ```
 
 Optional:
 
 ```bash
-bash hq/ops/health-checks/infra/tfy-health.sh -v
-bash hq/ops/health-checks/infra/tfy-health.sh --json
-bash hq/ops/health-checks/infra/tfy-health.sh gpu litellm
-bash hq/ops/health-checks/infra/tfy-health.sh -h
+bash hq/ops/health-checks/infra/oaw-health.sh -v
+bash hq/ops/health-checks/infra/oaw-health.sh --json
+bash hq/ops/health-checks/infra/oaw-health.sh gpu litellm
+bash hq/ops/health-checks/infra/oaw-health.sh -h
 ```
 
 `--json` writes `hq/ops/health-checks/runs/<UTC timestamp>.json` (that directory is gitignored). `-v` prints a sanitized raw snippet under **FAIL** lines only.
@@ -42,13 +42,13 @@ SSH uses `~/.ssh/oaw-access`, user `agent1`, `BatchMode` + `ConnectTimeout` so a
 
 | ID | What | Expected |
 |----|------|----------|
-| NET-01 | TCP 22 to oc-model-01 (`192.0.2.12`) | port open |
-| NET-02 | SSH `agent1@oc-model-01` with `oaw-access` | `ssh_ok` |
-| NET-03 | TCP `192.0.2.133:11434` from hq-01 | port open; **WARN** if hq-01 cannot route there |
+| NET-01 | TCP 22 to gateway-host (`192.0.2.12`) | port open |
+| NET-02 | SSH `agent1@gateway-host` with `oaw-access` | `ssh_ok` |
+| NET-03 | TCP `192.0.2.133:11434` from hq-host | port open; **WARN** if hq-host cannot route there |
 
 ### openbao (`BAO-`)
 
-Loopback HTTPS on hq-01 only. No KV reads, no unseal, no tokens.
+Loopback HTTPS on hq-host only. No KV reads, no unseal, no tokens.
 
 | ID | What | Expected |
 |----|------|----------|
@@ -57,7 +57,7 @@ Loopback HTTPS on hq-01 only. No KV reads, no unseal, no tokens.
 
 ### gateway (`GW-`)
 
-Remote checks over SSH to oc-model-01.
+Remote checks over SSH to gateway-host.
 
 | ID | What | Expected |
 |----|------|----------|
@@ -69,7 +69,7 @@ Remote checks over SSH to oc-model-01.
 
 ### ollama-cpu (`CPU-`)
 
-CPU Ollama is loopback `127.0.0.1:11434` on oc-model-01 (probed via SSH). No `ollama pull`.
+CPU Ollama is loopback `127.0.0.1:11434` on gateway-host (probed via SSH). No `ollama pull`.
 
 | ID | What | Expected |
 |----|------|----------|
@@ -78,12 +78,12 @@ CPU Ollama is loopback `127.0.0.1:11434` on oc-model-01 (probed via SSH). No `ol
 
 ### ollama-gpu (`GPU-`)
 
-Windows GPU peer `192.0.2.133:11434`. hq-01 cannot SSH to Windows; HTTP is probed **from the gateway** (required) and **from hq-01** (reported; WARN if not routable). No model pulls.
+Windows GPU peer `192.0.2.133:11434`. hq-host cannot SSH to Windows; HTTP is probed **from the gateway** (required) and **from hq-host** (reported; WARN if not routable). No model pulls.
 
 | ID | What | Expected |
 |----|------|----------|
-| GPU-01 | `GET /api/tags` via SSH to oc-model-01 then HTTP to `192.0.2.133:11434` | HTTP 200 |
-| GPU-02 | `GET /api/tags` directly from hq-01 | HTTP 200; **WARN** if not routable |
+| GPU-01 | `GET /api/tags` via SSH to gateway-host then HTTP to `192.0.2.133:11434` | HTTP 200 |
+| GPU-02 | `GET /api/tags` directly from hq-host | HTTP 200; **WARN** if not routable |
 | GPU-03 | `qwen2.5:7b` in tags | present |
 | GPU-04 | `POST /api/generate` prompt `Reply with exactly: ok` (30s timeout) | response contains `ok` |
 | GPU-05 | `GET /api/ps` for qwen | `size_vram / size >= 0.90` (on GPU). Partial offload is WARN; CPU-only / not loaded is FAIL |
@@ -91,7 +91,7 @@ Windows GPU peer `192.0.2.133:11434`. hq-01 cannot SSH to Windows; HTTP is probe
 
 ### litellm (`LLM-`)
 
-LiteLLM on oc-model-01 `:4000` (file-config, no master key on the MVP path). Does **not** call `GET /health` (that endpoint hits backends).
+LiteLLM on gateway-host `:4000` (file-config, no master key on the MVP path). Does **not** call `GET /health` (that endpoint hits backends).
 
 | ID | What | Expected |
 |----|------|----------|
@@ -100,13 +100,13 @@ LiteLLM on oc-model-01 `:4000` (file-config, no master key on the MVP path). Doe
 | LLM-03 | live YAML must not set `health_check_ignore_transient_errors` | key absent |
 | LLM-04 | `/home/agent1/.config/litellm/chatgpt/auth.json` exists (file presence only; contents never read) | present; **WARN** if missing |
 | LLM-05 | `journalctl -u litellm.service --since '1 hour ago' -p err` line count | 0; **WARN** if any (or unread) |
-| LLM-06 | `POST /v1/chat/completions` model `tfy/commission` prompt `Reply with exactly: ok` (30s) | HTTP 200, content contains `ok` |
-| LLM-07 | same for `tfy/smoke-local` | HTTP 200, content contains `ok` |
+| LLM-06 | `POST /v1/chat/completions` model `oaw/commission` prompt `Reply with exactly: ok` (30s) | HTTP 200, content contains `ok` |
+| LLM-07 | same for `oaw/smoke-local` | HTTP 200, content contains `ok` |
 
 ## Layout
 
 ```
-hq/ops/health-checks/infra/tfy-health.sh
+hq/ops/health-checks/infra/oaw-health.sh
 hq/ops/health-checks/infra/hosts.env
 hq/ops/health-checks/infra/lib/common.sh
 hq/ops/health-checks/infra/modules/10-network.sh

@@ -8,6 +8,6 @@
   lives in the OS (`hq/hq-tools`).
 - Do not create/destroy compute. Humans add/retire inventory rows.
 - Do not commit secrets, live inventory, Pass 1 evidence, or personal data.
-- Early forged agents keep spiral ids (`mvp3`, `mvp5-hqops`). Do not name them
+- Early forged agents keep spiral ids (`baseline`, `hqops`). Do not name them
   Alfred until MVP6 Gate B.
 - Rejected terms: UCAP, ingots, Catalog → Bench → Operations.

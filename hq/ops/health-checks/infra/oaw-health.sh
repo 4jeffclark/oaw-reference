@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Read-only TeamFoundry sandbox supporting-infra health check.
-# Run on hq-01 as agent1. Never restarts services, never writes on remote
+# Read-only Open Agent Workbench sandbox supporting-infra health check.
+# Run on hq-host as agent1. Never restarts services, never writes on remote
 # hosts, never pulls models, never prints secret values.
 set -uo pipefail
 
@@ -10,26 +10,26 @@ source "${SCRIPT_DIR}/hosts.env"
 # shellcheck source=./lib/common.sh
 source "${SCRIPT_DIR}/lib/common.sh"
 
-TFY_VERBOSE=0
-TFY_JSON=0
+OAW_VERBOSE=0
+OAW_JSON=0
 
 usage() {
   cat <<'EOF'
-Usage: tfy-health.sh [options] [module ...]
+Usage: oaw-health.sh [options] [module ...]
 
-Read-only supporting-infrastructure health check for the TeamFoundry sandbox.
-Run on hq-01 as agent1 from a repo checkout (git pull, then run in place).
+Read-only supporting-infrastructure health check for the Open Agent Workbench sandbox.
+Run on hq-host as agent1 from a repo checkout (git pull, then run in place).
 
 No module arguments runs every module. Named modules run only those checks.
-This suite does not touch field runtimes (no OpenClaw, Hermes, oc0x, hermes0x).
+This suite does not touch field runtimes (no OpenClaw, Hermes, agent-host-*, runtime-*).
 
 Modules:
-  network       NET-  reachability, SSH to oc-model-01, TCP to GPU :11434
+  network       NET-  reachability, SSH to gateway-host, TCP to GPU :11434
   openbao       BAO-  openbao.service + loopback https :8200 seal status
   gateway       GW-   litellm/ollama units, disk/mem WARN, catalog drift
-  ollama-cpu    CPU-  loopback Ollama on oc-model-01 + llama3.2:3b
-  ollama-gpu    GPU-  Windows Ollama 192.0.2.133 (gateway + hq-01 HTTP)
-  litellm       LLM-  liveliness/readiness, HA flag, virtuals tfy/*
+  ollama-cpu    CPU-  loopback Ollama on gateway-host + llama3.2:3b
+  ollama-gpu    GPU-  Windows Ollama 192.0.2.133 (gateway + hq-host HTTP)
+  litellm       LLM-  liveliness/readiness, HA flag, virtuals oaw/*
 
 Aliases: net bao gw cpu gpu llm, or 10 20 30 40 50 60.
 
@@ -47,7 +47,7 @@ IPs and model names live in hosts.env; inventory CSV is the address authority.
 EOF
 }
 
-tfy_resolve_module() {
+oaw_resolve_module() {
   local name="$1"
   name="${name#modules/}"
   name="${name%.sh}"
@@ -70,13 +70,13 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     -v|--verbose)
-      TFY_VERBOSE=1
-      export TFY_VERBOSE
+      OAW_VERBOSE=1
+      export OAW_VERBOSE
       shift
       ;;
     --json)
-      TFY_JSON=1
-      export TFY_JSON
+      OAW_JSON=1
+      export OAW_JSON
       shift
       ;;
     --)
@@ -105,7 +105,7 @@ if [[ ${#SELECTED[@]} -eq 0 ]]; then
 else
   for raw in "${SELECTED[@]}"; do
     resolved=""
-    if resolved="$(tfy_resolve_module "${raw}")"; then
+    if resolved="$(oaw_resolve_module "${raw}")"; then
       dup=0
       for existing in "${MODULES[@]+"${MODULES[@]}"}"; do
         if [[ "${existing}" == "${resolved}" ]]; then
@@ -137,8 +137,8 @@ if ! command -v timeout >/dev/null 2>&1; then
   exit 1
 fi
 
-tfy_init
-tfy_header
+oaw_init
+oaw_header
 
 for mod in "${MODULES[@]}"; do
   mod_path="${SCRIPT_DIR}/modules/${mod}.sh"
@@ -150,6 +150,6 @@ for mod in "${MODULES[@]}"; do
   source "${mod_path}"
 done
 
-tfy_summary
-_tfy_ec=$?
-exit "${_tfy_ec}"
+oaw_summary
+_oaw_ec=$?
+exit "${_oaw_ec}"

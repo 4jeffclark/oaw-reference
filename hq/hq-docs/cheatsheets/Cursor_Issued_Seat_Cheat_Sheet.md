@@ -2,7 +2,7 @@
 
 OAW issued-seat runtime  ·  MVP5 Track C  ·  compiled Sep 2026  ·  aligned to claim-kit / publish-kit impl
 
-**Mental model:** Cursor is **issued**, not managed-field. HQ does not SSH-materialize a TFY LXC. Flow: mediate placement → **issue commission kit** → content-hash / publish lock → human **claims** kit into a **vanilla** Cursor project. Kits carry **secret refs only**. `claim-kit.py` copies projections/refs and writes a receipt with `secretInject: claim_time_pending` — secret **values** are injected **out of band** (not by claim-kit). No HQ `commissionDialogue` — prove is human-guided.
+**Mental model:** Cursor is **issued**, not managed-field. HQ does not SSH-materialize a OAW LXC. Flow: mediate placement → **issue commission kit** → content-hash / publish lock → human **claims** kit into a **vanilla** Cursor project. Kits carry **secret refs only**. `claim-kit.py` copies projections/refs and writes a receipt with `secretInject: claim_time_pending` — secret **values** are injected **out of band** (not by claim-kit). No HQ `commissionDialogue` — prove is human-guided.
 
 ## 1. When to use
 
@@ -11,7 +11,7 @@ OAW issued-seat runtime  ·  MVP5 Track C  ·  compiled Sep 2026  ·  aligned to
 | infrastructure-tenancy | `customer-tenant` (typical issued) |
 | hq-operability | `issued` |
 | ux-presence | `seat` |
-| Archetype | `mvp5-hqops` (`tfy-hqops` cast) — not mvp3 managed field |
+| Archetype | `hqops` (`oaw-hqops` cast) — not baseline managed field |
 
 Runtime is **not** a placement axis — Cursor is the adapter that supports `issued`.
 
@@ -21,7 +21,7 @@ Runtime is **not** a placement axis — Cursor is the adapter that supports `iss
 |------|------|
 | `hq/ops/runtime/cursor/kits/` | Staged kits (gitignored) |
 | Kit: `lock.json`, `projections/`, `CLAIM.md`, `secret-refs.json`, `prove/` | Commission package |
-| Target `.teamfoundry/claim-receipt.json` | Claim receipt (`claim_time_pending`) |
+| Target `.oaw/claim-receipt.json` | Claim receipt (`claim_time_pending`) |
 | `hq/hq-tools/deployment-providers/git-kit-issued/` | Publish provider |
 
 ## 3. Secrets that will ruin your weekend
@@ -31,14 +31,14 @@ Runtime is **not** a placement axis — Cursor is the adapter that supports `iss
 | Secret **values** in kit | Never — refs only (`secret-refs.json`) |
 | Expecting `claim-kit.py` to inject secrets | It does **not** — receipt notes out-of-band inject |
 | `OAW_GITHUB_TOKEN` / `GITHUB_TOKEN` | Env at GitHub publish execute time; not in repo |
-| Claiming into TFY monorepo | Refuses overlay (≥2 markers) unless `--allow-monorepo-overlay` |
+| Claiming into OAW monorepo | Refuses overlay (≥2 markers) unless `--allow-monorepo-overlay` |
 
 ## 4. CLI
 
 ```bash
 # Orchestrate: mediate → kit → lock → lineage
 python hq/hq-tools/control-plane/deploy/bin/issue-cursor-seat.py \
-  --request hq/hq-tools/control-plane/placement/examples/deployment-request.mvp5-hqops-cursor.json \
+  --request hq/hq-tools/control-plane/placement/examples/deployment-request.hqops-cursor.json \
   --bindings hq/hq-tools/runtime-adapters/cursor/bindings/hqops.claim.example.json \
   --local-git-commit
 # optional GitHub: --publish-github --repo-url <url> [--execute-github]
@@ -77,8 +77,8 @@ No adapter `commission-smoke` verb for Cursor.
 
 | Symptom | Look at |
 |---------|---------|
-| Mediate incompatible | Placement axes vs mvp5-hqops allowedPlacements; Cursor `issued` only |
-| Claim refused | Target looks like TFY monorepo; use vanilla project |
+| Mediate incompatible | Placement axes vs hqops allowedPlacements; Cursor `issued` only |
+| Claim refused | Target looks like OAW monorepo; use vanilla project |
 | Missing lock.json | Issue/publish incomplete |
 | Secrets missing after claim | Expected until out-of-band inject; check `secret-refs.json` + receipt notes |
 | Publish fails | Token env; `publish-kit --execute` vs orchestrator `--execute-github` |
@@ -87,6 +87,6 @@ No adapter `commission-smoke` verb for Cursor.
 
 ## 7. Hierarchy to remember
 
-Cast `tfy-hqops` → forged `mvp5-hqops` → deployment-request → issue kit → publish lock → human claim → **out-of-band secrets** → seat. Managed OpenClaw/Hermes is a different operability lane.
+Cast `oaw-hqops` → forged `hqops` → deployment-request → issue kit → publish lock → human claim → **out-of-band secrets** → seat. Managed OpenClaw/Hermes is a different operability lane.
 
 **Sources:** `hq/hq-tools/runtime-adapters/cursor/bin/claim-kit.py`, `hq/hq-tools/deployment-providers/git-kit-issued/bin/publish-kit.py`, `hq/hq-tools/control-plane/deploy/bin/issue-cursor-seat.py`; `hq/hq-tools/control-plane/deploy/README.md`.

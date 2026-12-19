@@ -9,13 +9,15 @@ Receipts that are not runtime-adapter-specific evidence packages land here.
 ## interview-agents
 
 ```bash
-cd ~/src/teamfoundry.ai
+export OAW_OS_ROOT=/path/to/openagentworkbench
+export OAW_INSTANCE_ROOT=/path/to/oaw-reference
+cd "$OAW_INSTANCE_ROOT"
 
-python3 hq/hq-tools/runtime-adapters/shared/bin/interview-agents.py \
-  --forged forge/ops/agents-forged/mvp3/forged-agent.json \
-  --agent openclaw:oc05=hq/hq-tools/runtime-adapters/openclaw/bindings/hq-01.local.oc05.mvp3.json \
-  --agent hermes:hermes01=hq/hq-tools/runtime-adapters/hermes/bindings/hq-01.local.hermes01.mvp3.json \
-  --include-host oc05,hermes01 \
+python3 "$OAW_OS_ROOT/hq/hq-tools/runtime-adapters/shared/bin/interview-agents.py" \
+  --forged forge/ops/agents-forged/baseline/forged-agent.json \
+  --agent openclaw:agent-host-01=hq/hq-tools/runtime-adapters/openclaw/bindings/hq-host.local.agent-host-01.baseline.json \
+  --agent hermes:runtime-01=hq/hq-tools/runtime-adapters/hermes/bindings/hq-host.local.runtime-01.baseline.json \
+  --include-host agent-host-01,runtime-01 \
   --tier markers --tier foundation
 ```
 

@@ -1,4 +1,4 @@
-# ChatGPT OAuth layout (oc-model-01) — recovery note
+# ChatGPT OAuth layout (gateway-host) — recovery note
 
 Secret-free. Full operator procedure: `hq/hq-tools/secrets/CHATGPT-OAUTH.md` + `hq/hq-tools/secrets/chatgpt-oauth-login.sh`.
 
@@ -9,7 +9,7 @@ Secret-free. Full operator procedure: `hq/hq-tools/secrets/CHATGPT-OAUTH.md` + `
 | `CHATGPT_TOKEN_DIR=/home/agent1/.config/litellm/chatgpt` | Set in `litellm.service` Environment |
 | `~/.config/litellm/chatgpt/auth.json` | OAuth access + refresh tokens (**never git**) |
 | `/home/agent1/chatgpt-oauth-login.sh` | Interactive device-code re-login (repo mirror under `hq/hq-tools/secrets/`) |
-| Catalog `chatgpt/*` routes | In `hq/hq-tools/secrets/litellm_config.commercial.example.yaml` (specialty; not in `tfy/commission`) |
+| Catalog `chatgpt/*` routes | In `hq/hq-tools/secrets/litellm_config.commercial.example.yaml` (specialty; not in `oaw/commission`) |
 
 Permissions: token dir `700`, `auth.json` `600`.
 

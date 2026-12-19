@@ -1,4 +1,4 @@
-# LiteLLM install pin (oc-model-01) — recovery note
+# LiteLLM install pin (gateway-host) — recovery note
 
 ## Runtime
 

@@ -6,7 +6,7 @@ Agent-agnostic Foundry material. Foundry does **not** assign agent names.
 
 | Cast | Path | Placement |
 |------|------|-----------|
-| `tfy-employee` | `tfy-employee-cast.json` | Unconstrained (omitted) — composes into managed or issued archetypes |
-| `tfy-hqops` | `tfy-hqops-cast.json` | `issued` + `customer-tenant` + `seat` |
+| `oaw-employee` | `oaw-employee-cast.json` | Unconstrained (omitted) — composes into managed or issued archetypes |
+| `oaw-hqops` | `oaw-hqops-cast.json` | `issued` + `customer-tenant` + `seat` |
 
 Schema: `foundry/schemas/cast.schema.json`.

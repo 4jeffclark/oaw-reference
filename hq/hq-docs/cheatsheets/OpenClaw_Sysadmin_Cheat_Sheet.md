@@ -8,8 +8,8 @@ OAW managed field runtime  ·  hq/hq-tools/runtime-adapters/openclaw  ·  compil
 
 | Host | Role |
 |------|------|
-| oc05 | mvp3 no-regression baseline (preserve) |
-| oc04 | mvp3-admin-stub / employee-stub lineage |
+| agent-host-01 | baseline no-regression baseline (preserve) |
+| agent-host-02 | baseline-admin-stub / employee-stub lineage |
 | Inventory | `hq/ops/compute/compute-inventory.csv` |
 
 Gateway pin (unit capture): OpenClaw **2026.7.1-2** — `hq/hq-docs/reference-configs/field-agents/openclaw-gateway.service`
@@ -56,29 +56,29 @@ python hq/hq-tools/runtime-adapters/openclaw/bin/materialize.py <verb> \
 | `show-host-checklist` | Operator notes for the target host |
 | `export-state` / `import-state` | **Stub** exit 3 (Release R4) |
 
-Workstation: copy `*.example.json` → gitignored `*.json`; set `openbao.viaSsh.sshKeyPath`. On hq-01: use `hq-01.local.*.json` and omit viaSsh.
+Workstation: copy `*.example.json` → gitignored `*.json`; set `openbao.viaSsh.sshKeyPath`. On hq-host: use `hq-host.local.*.json` and omit viaSsh.
 
-## 5. Proven rematerialize (hq-01 local shape)
+## 5. Proven rematerialize (hq-host local shape)
 
 ```bash
-cd ~/src/teamfoundry.ai
+cd "$OAW_INSTANCE_ROOT"
 # OpenBao unsealed
-python3 hq/hq-tools/runtime-adapters/openclaw/bin/materialize.py materialize-all \
-  --forged forge/ops/agents-forged/mvp3/forged-agent.json \
-  --bindings hq/hq-tools/runtime-adapters/openclaw/bindings/hq-01.local.oc05.mvp3.json \
-  --staging hq/ops/runtime/openclaw/staging/mvp3-oc05
+python3 "$OAW_OS_ROOT/hq/hq-tools/runtime-adapters/openclaw/bin/materialize.py" materialize-all \
+  --forged forge/ops/agents-forged/baseline/forged-agent.json \
+  --bindings hq/hq-tools/runtime-adapters/openclaw/bindings/hq-host.local.agent-host-01.baseline.json \
+  --staging hq/ops/runtime/openclaw/staging/baseline-agent-host-01
 ```
 
-Inference pin lives in bindings: `tfy/commission` @ LiteLLM `:4000/v1`.
+Inference pin lives in bindings: `oaw/commission` @ LiteLLM `:4000/v1`.
 
 ## 6. Field smoke (after commission)
 
 ```bash
-# on oc05 — PATH includes ~/.npm-global/bin
+# on agent-host-01 — PATH includes ~/.npm-global/bin
 openclaw agent --agent main -m 'Reply with exactly: ok'
 ```
 
-Marker expect (mvp3): `TeamFoundry mvp3 forged-context marker` via `commission-smoke` / suite.
+Marker expect (baseline): `OAW baseline forged-context marker` via `commission-smoke` / suite.
 
 Prefer Control UI / `models status` over asking the agent “which model?”.
 
@@ -90,7 +90,7 @@ systemctl --user restart openclaw-gateway
 loginctl enable-linger agent1   # if user units die on logout
 ```
 
-Leftover `openclaw-gateway` crash-loops on **non-OpenClaw** hosts (hq-01, hermes, oc-model) are template noise — disable; not a product service there.
+Leftover `openclaw-gateway` crash-loops on **non-OpenClaw** hosts (hq-host, hermes, oc-model) are template noise — disable; not a product service there.
 
 ## 8. On-call runbook (short)
 
@@ -110,4 +110,4 @@ Leftover `openclaw-gateway` crash-loops on **non-OpenClaw** hosts (hq-01, hermes
 
 Cast → Forged def → Bindings → Adapter materialize → live OpenClaw host. Rematerialize wins over hand-edits.
 
-**Sources:** `hq/hq-tools/runtime-adapters/openclaw/README.md`; product Implementation → OpenClaw adapter + Appendix A/D/E; forge `mvp3/`.
+**Sources:** `hq/hq-tools/runtime-adapters/openclaw/README.md`; product Implementation → OpenClaw adapter + Appendix A/D/E; forge `baseline/`.

@@ -1,4 +1,4 @@
-# Read-only OpenBao checks on hq-01 loopback. Never reads KV / secrets.
+# Read-only OpenBao checks on hq-host loopback. Never reads KV / secrets.
 # shellcheck shell=bash
 # shellcheck disable=SC2154
 
@@ -15,15 +15,15 @@ else
 fi
 
 # Unauthenticated seal/health only. -k: sandbox self-signed listener cert.
-tfy_curl "${OPENBAO_ADDR}/v1/sys/health" -k
+oaw_curl "${OPENBAO_ADDR}/v1/sys/health" -k
 bao_actual=""
 bao_ec=0
-bao_actual="$(tfy_bao_health)" || bao_ec=$?
+bao_actual="$(oaw_bao_health)" || bao_ec=$?
 if [[ "${bao_ec}" -eq 0 ]]; then
   check "BAO-02" "sys/health unsealed" "HTTP 200 sealed=false" "${bao_actual}" "pass"
 else
   if [[ -z "${bao_actual}" ]]; then
-    bao_actual="HTTP ${TFY_CURL_CODE}"
+    bao_actual="HTTP ${OAW_CURL_CODE}"
   fi
   check "BAO-02" "sys/health unsealed" "HTTP 200 sealed=false" "${bao_actual}" "fail"
 fi

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
-  "instanceId": "mvp3-employee-stub",
-  "description": "Run from hq-01 as agent1 (temporary ~/ checkout). Local OpenBao — no viaSsh. Target oc04. Copy to hq-01.local.oc04.mvp3-employee-stub.json (gitignored). No secret values.",
+  "instanceId": "baseline-employee-stub",
+  "description": "HQ bindings for baseline-employee-stub on agent-host-02 (inbound hq_administration only). Prefer greenfield/template-clean agent-host-02 so absence of outbound sysadmin is meaningful. Copy to agent-host-02.baseline-employee-stub.json. No secret values. For hq-host local exec, use hq-host.local.*.example.json (no viaSsh).",
   "target": {
     "host": "192.0.2.6",
     "sshUser": "agent1",
@@ -15,29 +15,35 @@
     "skipVerify": true,
     "roleIdFile": "/home/agent1/.openbao/hq-materialize.role_id",
     "secretIdFile": "/home/agent1/.openbao/hq-materialize.secret_id",
-    "sshSecretPath": "secret/tfy/ssh/ops",
+    "sshSecretPath": "secret/oaw/ssh/ops",
     "sshSecretField": "private_key",
-    "notes": "Executed on hq-01: bao talks to loopback OpenBao. No viaSsh hop."
+    "viaSsh": {
+      "host": "192.0.2.13",
+      "sshUser": "agent1",
+      "sshKeyPath": null,
+      "notes": "Workstation hop to hq-host. Omit this block when running materialize on hq-host itself."
+    }
   },
   "connectivityEnactment": {
     "sshKeyRemotePath": "/home/agent1/.ssh/oaw-access",
     "sshConfigRemotePath": "/home/agent1/.ssh/config",
     "peers": [
-      {"alias": "oc03", "host": "192.0.2.5"},
-      {"alias": "oc04", "host": "192.0.2.6"},
-      {"alias": "oc05", "host": "192.0.2.7"},
-      {"alias": "hq-01", "host": "192.0.2.13"},
-      {"alias": "oc-model-01", "host": "192.0.2.12"}
+      {"alias": "agent-host-03", "host": "192.0.2.5"},
+      {"alias": "agent-host-02", "host": "192.0.2.6"},
+      {"alias": "agent-host-01", "host": "192.0.2.7"},
+      {"alias": "hq-host", "host": "192.0.2.13"},
+      {"alias": "gateway-host", "host": "192.0.2.12"}
     ],
-    "notes": "Employee-stub does not enact outbound sysadmin; prefer template-clean oc04 for negative proof."
+    "notes": "Peers listed for HQ knowledge parity; employee-stub forge does not enact oaw_employee_sysadmin so outbound key/config should not be installed on a clean host."
   },
   "inference": {
     "baseUrl": "http://192.0.2.12:4000/v1",
-    "modelId": "tfy/commission",
+    "modelId": "oaw/commission",
     "models": [],
     "compatibility": "openai",
     "apiKeyEnv": "INFERENCE_API_KEY",
-    "apiKeyOptional": true
+    "apiKeyOptional": true,
+    "notes": "Primary is oaw/commission (LiteLLM gateway HA). Commercial provider keys stay on gateway-host."
   },
   "openclaw": {
     "agentName": "main",
@@ -58,6 +64,6 @@
   },
   "smoke": {
     "message": "Read AGENTS.md Smoke marker. Reply with only that exact phrase. No greeting. No host or model info. No other words.",
-    "expectSubstring": "TeamFoundry mvp3-employee-stub forged-context marker"
+    "expectSubstring": "OAW baseline-employee-stub forged-context marker"
   }
 }

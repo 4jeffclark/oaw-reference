@@ -6,9 +6,9 @@ Published forged archetypes (runtime-neutral definitions). **Agent names start h
 
 | Archetype | Path |
 |-----------|------|
-| `mvp3` | `mvp3/` |
-| `mvp5-hqops` | `mvp5-hqops/` |
-| `mvp3-employee-stub` | `mvp3-employee-stub/` |
-| `mvp3-admin-stub` | `mvp3-admin-stub/` |
+| `baseline` | `baseline/` |
+| `hqops` | `hqops/` |
+| `baseline-employee-stub` | `baseline-employee-stub/` |
+| `baseline-admin-stub` | `baseline-admin-stub/` |
 
 Stable pointers: `forged-agent.json`, `commission-suite.json`. Optional snapshots: `python forge/bin/snapshot-forged.py <id>`.

@@ -1,9 +1,9 @@
 {
   "$schema": "../../schemas/cast.schema.json",
-  "castId": "tfy-employee",
+  "castId": "oaw-employee",
   "version": "0.3.0",
   "kind": "foundational",
-  "description": "Foundational cast every TeamFoundry employee agent needs to function as a digital employee. Agent-agnostic: Foundry does not name agents. Forge composes this cast (with others later) into a named forged archetype. Declares intelligence and connectivity intent; placement remains unconstrained here so the same baseline can compose into managed field or issued seat archetypes. Never secrets, protocols, runtime ids, or live bindings.",
+  "description": "Foundational cast every operator employee agent needs to function as a digital employee. Agent-agnostic: Foundry does not name agents. Forge composes this cast (with others later) into a named forged archetype. Declares intelligence and connectivity intent; placement remains unconstrained here so the same baseline can compose into managed field or issued seat archetypes. Never secrets, protocols, runtime ids, or live bindings.",
   "context": {
     "style": "Concise, direct, and operator-friendly. Prefer short factual replies unless the commissioned role calls for more ceremony.",
     "principles": [

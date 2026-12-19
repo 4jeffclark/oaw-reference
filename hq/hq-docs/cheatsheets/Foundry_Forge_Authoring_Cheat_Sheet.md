@@ -8,7 +8,7 @@ Semantic factory (not daemons)  ·  compiled Sep 2026  ·  secret-free by law
 
 | Tree | Holds |
 |------|--------|
-| `foundry/ops/casts/` | e.g. `tfy-employee-cast.json`, `tfy-hqops-cast.json` |
+| `foundry/ops/casts/` | e.g. `oaw-employee-cast.json`, `oaw-hqops-cast.json` |
 | `foundry/schemas/cast.schema.json` | Cast schema |
 | `forge/ops/agents-forged/<id>/` | `forged-agent.json`, `commission-suite.json` |
 | `forge/schemas/forged-agent-definition.schema.json` | Forged schema (`0.4.0`) |
@@ -29,15 +29,15 @@ Published inventory packages under `foundry/ops/inventories/`: **Not Implemented
 
 | Id | Role |
 |----|------|
-| `mvp3` | Managed field dual-runtime baseline (OpenClaw + Hermes) |
-| `mvp3-admin-stub` | Thin OpenClaw admin stub |
-| `mvp3-employee-stub` | Thin OpenClaw employee stub |
-| `mvp5-hqops` | Issued Cursor seat lineage |
+| `baseline` | Managed field dual-runtime baseline (OpenClaw + Hermes) |
+| `baseline-admin-stub` | Thin OpenClaw admin stub |
+| `baseline-employee-stub` | Thin OpenClaw employee stub |
+| `hqops` | Issued Cursor seat lineage |
 
 | Cast | Package `version` |
 |------|-------------------|
-| `tfy-employee` | `0.3.0` |
-| `tfy-hqops` | `0.1.0` |
+| `oaw-employee` | `0.3.0` |
+| `oaw-hqops` | `0.1.0` |
 
 Forged schema const: `schemaVersion` **`0.4.0`**. Cast schema has **no** `schemaVersion` const (package `version` only).
 
@@ -48,13 +48,13 @@ Do not name forged sandbox agents Alfred until MVP6 Gate B. Prefer spiral ids.
 ```bash
 # Placement license check
 python hq/hq-tools/control-plane/placement/bin/check-allowed-placements.py \
-  --forged forge/ops/agents-forged/mvp3/forged-agent.json
+  --forged forge/ops/agents-forged/baseline/forged-agent.json
 
 python hq/hq-tools/control-plane/placement/bin/check-allowed-placements.py \
-  --forged forge/ops/agents-forged/mvp5-hqops/forged-agent.json
+  --forged forge/ops/agents-forged/hqops/forged-agent.json
 
 # Optional snapshot
-python forge/bin/snapshot-forged.py mvp3
+python forge/bin/snapshot-forged.py baseline
 ```
 
 Automated compose / conflict engine: **Not Implemented** — hand-author schema-conformant JSON.
@@ -70,7 +70,7 @@ Allowed placements must satisfy cast `placement.allowed*` intersection (or recor
 | Smell | Fix |
 |-------|-----|
 | Host or `192.168…` in cast/forge | Move to bindings |
-| `tfy/commission` or provider URL in forge | Binding `inference` |
+| `oaw/commission` or provider URL in forge | Binding `inference` |
 | OpenBao path in cast | HQ only |
 | Agent display name in Foundry cast | Names start at Forge |
 | allowedPlacements violate cast constraints | Override with provenance or fix cast |

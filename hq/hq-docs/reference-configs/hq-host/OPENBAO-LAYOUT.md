@@ -1,4 +1,4 @@
-# hq-01 OpenBao layout — recovery index (no secrets)
+# hq-host OpenBao layout — recovery index (no secrets)
 
 Authoritative sequences: `hq/hq-tools/secrets/README.md` + product-doc Appendix Implementation.G.  
 HCL mirror: `hq/hq-tools/secrets/openbao.hcl.example` → live `/etc/openbao/openbao.hcl`.  
@@ -24,10 +24,10 @@ Listener: `127.0.0.1:8200` only. Starts **sealed** after reboot → `hq/hq-tools
 
 | Path | Purpose |
 |------|---------|
-| `secret/tfy/models/xai` | `api_key` → LiteLLM `XAI_API_KEY` |
-| `secret/tfy/models/kimi` | `api_key` → LiteLLM `KIMI_CODING_API_KEY` |
-| `secret/tfy/models/openai` | Chat Completions key (not Codex OAuth) |
-| `secret/tfy/ssh/ops` | Field SSH private key material for materialize inject |
+| `secret/oaw/models/xai` | `api_key` → LiteLLM `XAI_API_KEY` |
+| `secret/oaw/models/kimi` | `api_key` → LiteLLM `KIMI_CODING_API_KEY` |
+| `secret/oaw/models/openai` | Chat Completions key (not Codex OAuth) |
+| `secret/oaw/ssh/ops` | Field SSH private key material for materialize inject |
 
 ## Helpers (repo)
 
@@ -35,4 +35,4 @@ Listener: `127.0.0.1:8200` only. Starts **sealed** after reboot → `hq/hq-tools
 |--------|---------|
 | `hq/hq-tools/secrets/openbao-unseal-once.sh` | Unseal after reboot |
 | `hq/hq-tools/secrets/openbao-approle-hq-materialize.sh` | AppRole + cabinet files |
-| `hq/hq-tools/secrets/openbao-sync-litellm-commercial.sh` | Push keys + catalog to oc-model-01 |
+| `hq/hq-tools/secrets/openbao-sync-litellm-commercial.sh` | Push keys + catalog to gateway-host |

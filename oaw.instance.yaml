@@ -6,7 +6,7 @@ description: >
   file's top-level name field. Tools must not hardcode a display name.
 oaw:
   repo: https://github.com/4jeffclark/openagentworkbench
-  pin: 3f5820bab8cb36cb5bbe5e2377832844b4950210
+  pin: a6c0a394d5894f6a14859558d382810e831f1beb
 roots:
   osEnv: OAW_OS_ROOT
   instanceEnv: OAW_INSTANCE_ROOT

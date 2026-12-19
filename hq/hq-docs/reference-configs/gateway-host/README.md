@@ -1,6 +1,6 @@
-# oc-model-01 — inference gateway (host footprint)
+# gateway-host — inference gateway (host footprint)
 
-**Host:** `oc-model-01` (see `hq/ops/compute/compute-inventory.csv`)  
+**Host:** `gateway-host` (see `hq/ops/compute/compute-inventory.csv`)  
 **Role:** LiteLLM OpenAI-compatible proxy + local CPU Ollama  
 **Captured:** 2026-09-07 (MVP5.16 HA + async health routing)
 

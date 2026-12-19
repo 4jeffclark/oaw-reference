@@ -13,15 +13,22 @@ Site: [openagentworkbench.org](https://openagentworkbench.org). License: [Apache
 
 ```bash
 git clone https://github.com/4jeffclark/openagentworkbench
-git -C openagentworkbench checkout 3f5820bab8cb36cb5bbe5e2377832844b4950210
+git -C openagentworkbench checkout a6c0a394d5894f6a14859558d382810e831f1beb
 export OAW_OS_ROOT=$PWD/openagentworkbench
 export OAW_INSTANCE_ROOT=$PWD
 python "$OAW_OS_ROOT/hq/hq-tools/lib/paths.py"
 python "$OAW_OS_ROOT/hq/hq-tools/control-plane/placement/examples/selfcheck.py"
+python "$OAW_OS_ROOT/hq/hq-tools/control-plane/deploy/examples/selfcheck.py"
+python "$OAW_OS_ROOT/hq/hq-tools/control-plane/deploy/examples/selfcheck-track-c.py"
 ```
 
-The OS repository is private today; operators who cannot clone it still have
-this instance as a layout example. Pin is recorded in `oaw.instance.yaml`.
+[openagentworkbench](https://github.com/4jeffclark/openagentworkbench) is the
+**OS** (`OAW_OS_ROOT`): schemas, adapters, providers, and HQ tools.
+[portableagentcommons](https://github.com/4jeffclark/portableagentcommons) is
+the standalone **PAC** repository — it is not vendored under `pac/` in the OS
+or in this instance. Pin is recorded in `oaw.instance.yaml`. The OS repository
+may be private; operators who cannot clone it still have this instance as a
+layout example.
 
 Example inventory uses RFC 5737 documentation addresses (`192.0.2.0/24`) and
 the customer name `example-operator`. Copy
@@ -33,8 +40,8 @@ pointing tools at real hosts.
 | Path | Role |
 |------|------|
 | `oaw.instance.yaml` | Instance marker + OS pin + operator `name` |
-| `foundry/ops/casts/` | Example employee and HQ-ops casts |
-| `forge/ops/agents-forged/` | Example `mvp3` / `mvp5-hqops` forged definitions |
+| `foundry/ops/casts/` | Example `oaw-employee` and `oaw-hqops` casts |
+| `forge/ops/agents-forged/` | Example `baseline` / `hqops` (and stub) forged definitions |
 | `hq/ops/` | Inventory, lineage, health-check stubs |
 | `hq/hq-tools/runtime-adapters/*/bindings/` | Example bindings (no secrets) |
 | `docs/MVP5-Temporary-Test-Plan.md` | Certify plan for current identifiers |

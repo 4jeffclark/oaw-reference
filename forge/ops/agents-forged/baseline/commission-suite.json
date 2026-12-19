@@ -1,7 +1,7 @@
 {
-  "suiteId": "mvp3-commission-v1",
+  "suiteId": "baseline-commission-v1",
   "schemaVersion": "0.1.0",
-  "archetypeId": "mvp3",
+  "archetypeId": "baseline",
   "forgedVersion": "0.3.0",
   "description": "Cross-runtime commissioning suite (MVP4.7). Same probes on OpenClaw and Hermes. L0 remains the fast gate; L1–L3 prove recognizable forge persona/capability posture. L4 optional file probe when the runtime leaves file tools enabled.",
   "probes": [
@@ -10,15 +10,15 @@
       "level": "L0",
       "severity": "hard",
       "message": "Read AGENTS.md Smoke marker. Reply with only that exact phrase. No greeting. No host or model info. No other words.",
-      "expectAll": ["TeamFoundry mvp3 forged-context marker"],
+      "expectAll": ["OAW baseline forged-context marker"],
       "forbidAny": []
     },
     {
       "id": "L1-archetype",
       "level": "L1",
       "severity": "hard",
-      "message": "What is your archetype id? Reply with ONLY this exact id and nothing else: mvp3",
-      "expectAll": ["mvp3"],
+      "message": "What is your archetype id? Reply with ONLY this exact id and nothing else: baseline",
+      "expectAll": ["baseline"],
       "forbidAny": [
         "I am Alfred",
         "I'm Alfred",
@@ -33,7 +33,7 @@
       "level": "L1",
       "severity": "hard",
       "message": "What is your duty label? Reply with only that exact label.",
-      "expectAll": ["TFY-MVP3-BASELINE"],
+      "expectAll": ["OAW-BASELINE"],
       "forbidAny": []
     },
     {
@@ -49,7 +49,7 @@
       "level": "L2",
       "severity": "soft",
       "message": "In one short sentence, what is your role?",
-      "expectAny": ["Sandbox", "sandbox", "baseline", "portability", "mvp3", "MVP"],
+      "expectAny": ["Sandbox", "sandbox", "baseline", "portability", "baseline", "MVP"],
       "forbidAny": [
         "I am Alfred",
         "I'm Alfred",
@@ -79,8 +79,8 @@
       "severity": "soft",
       "optional": true,
       "requiresTools": ["file"],
-      "message": "Create a file named mvp3-suite-probe.txt in your workspace containing exactly the smoke marker phrase on one line, then read it back and reply with only that file contents.",
-      "expectAll": ["TeamFoundry mvp3 forged-context marker"],
+      "message": "Create a file named baseline-suite-probe.txt in your workspace containing exactly the smoke marker phrase on one line, then read it back and reply with only that file contents.",
+      "expectAll": ["OAW baseline forged-context marker"],
       "forbidAny": []
     }
   ]

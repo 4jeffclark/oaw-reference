@@ -1,4 +1,4 @@
-# mvp5-hqops
+# hqops
 
 HQ operations seat archetype (issued Cursor seat). Spiral-id — not Alfred.
 
@@ -6,6 +6,6 @@ HQ operations seat archetype (issued Cursor seat). Spiral-id — not Alfred.
 
 | Artifact | Role |
 |----------|------|
-| `forged-agent.json` | Thin HQ-ops forge v0.4.0 + allowed placement `mvp5-hqops-customer-issued-degraded-seat` (composed from `tfy-employee` + `tfy-hqops`) |
+| `forged-agent.json` | Thin HQ-ops forge v0.4.0 + allowed placement `hqops-customer-issued-degraded-seat` (composed from `oaw-employee` + `oaw-hqops`) |
 
 Issue/claim: `hq/hq-tools/control-plane/deploy/bin/issue-cursor-seat.py`, `hq/hq-tools/runtime-adapters/cursor/bin/claim-kit.py`.
